@@ -5,7 +5,6 @@
 ;;color-moccur.el
 ;;magit		    git-blame.el
 ;; DropBox
-;; xcscope
 ;; smex - M-x interface with Ido-style fuzzy matching.
 ;; zenburn-theme
 
@@ -34,7 +33,7 @@
  '(igrep-files-default nil)
  '(ispell-program-name "aspell")
  '(make-backup-files nil)
- '(package-selected-packages '(xcscope smex))
+ '(package-selected-packages '(smex))
  '(uniquify-buffer-name-style 'post-forward-angle-brackets nil (uniquify)))
 
 (mouse-avoidance-mode 'banish)
@@ -442,38 +441,6 @@ Switch projects and subprojects from NEXT back to TODO"
 (setq request-backend 'curl)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; org-jira ends
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Cscope Starts
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-(cscope-setup)
-(setq cscope-option-do-not-update-database 1)
-;;(setq cscope-program "gtags-cscope")
-(setq cscope-program "cscope")
-
-(defun xcscope-select-entry-other-window-kill-buf()
-  (interactive)
-  (cscope-select-entry-other-window)
-  (setq buf (get-buffer "*cscope*"))
-  (if buf
-      (kill-buffer buf))
-  )
-
-(define-key cscope-list-entry-keymap [return] 'xcscope-select-entry-other-window-kill-buf)
-(define-key cscope-list-entry-keymap (kbd "RET") 'xcscope-select-entry-other-window-kill-buf)
-
-(defun xcscope-select-entry-other-window-no-kill()
-  (interactive)
-  (cscope-select-entry-other-window)
-)
-
-(define-key cscope-list-entry-keymap (kbd "o") 'xcscope-select-entry-other-window-no-kill)
-(define-key cscope-list-entry-keymap (kbd "M-p") (lambda() (interactive)(scroll-down 1)))
-(define-key cscope-list-entry-keymap (kbd "M-n") (lambda() (interactive)(scroll-up 1)))
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Cscope Ends
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
