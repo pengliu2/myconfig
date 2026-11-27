@@ -85,11 +85,18 @@
 (global-font-lock-mode t)
 (column-number-mode 1)
 
-(use-package clipetty
-  :ensure t
-  :hook (after-init . global-clipetty-mode))
-(with-eval-after-load 'clipetty
-  (setq clipetty-tmux-ssh-tty "tmux display-message -p '#{pane_tty}'"))
+(defun my/osc52-copy (text)
+  "Send TEXT to the terminal clipboard via OSC 52, wrapping for tmux if present."
+  (let* ((b64 (base64-encode-string (encode-coding-string text 'utf-8) t))
+         (osc (concat "\e]52;c;" b64 "\a"))
+         (payload (if (getenv "TMUX")
+                      (concat "\ePtmux;\e" osc "\e\\")
+                    osc)))
+    (send-string-to-terminal payload)))
+
+(unless (display-graphic-p)
+  (setq interprogram-cut-function #'my/osc52-copy))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Editing Settings End
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
